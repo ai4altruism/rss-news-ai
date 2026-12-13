@@ -141,7 +141,7 @@ class TestGetProvider:
 class TestOpenAIProvider:
     """Tests for OpenAIProvider class."""
 
-    @pytest.mark.parametrize("model", ["gpt-5-mini", "gpt-5.4-nano", "gpt-6-luna", "o3-mini"])
+    @pytest.mark.parametrize("model", ["gpt-5-mini", "gpt-5.4-nano", "gpt-6-luna", "gpt-6.1-terra", "o3-mini"])
     def test_is_reasoning_model_true(self, model):
         """Every family after gpt-4 reasons, including ones not yet released."""
         provider = OpenAIProvider(model=model, api_key="test-key")

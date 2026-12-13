@@ -37,6 +37,7 @@ class TestRequestConstruction:
         ("gpt-4o-mini", False),
         ("gpt-5-mini", True),
         ("gpt-6-luna", True),
+        ("gpt-6.1-terra", True),
         ("o3-mini", True),
     ])
     def test_temperature_and_reasoning_follow_model_family(self, model, reasoning):
@@ -57,7 +58,7 @@ class TestRequestConstruction:
             assert "reasoning" not in body
             assert body["max_output_tokens"] == 500
 
-    @pytest.mark.parametrize("model", ["gpt-5-mini", "gpt-6-luna", "o3-mini"])
+    @pytest.mark.parametrize("model", ["gpt-5-mini", "gpt-6-luna", "gpt-6.1-terra", "o3-mini"])
     def test_reasoning_budget_scales_eightfold_above_floor(self, model):
         with patch(POST, return_value=fake_response(MESSAGE_OK)) as post:
             OpenAIProvider(model=model, api_key="k").complete("hi", max_tokens=4000)

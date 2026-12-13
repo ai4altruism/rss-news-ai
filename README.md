@@ -225,7 +225,7 @@ The application supports multiple LLM providers, allowing you to mix and match m
 
 | Provider | Models | Status |
 |----------|--------|--------|
-| **OpenAI** | gpt-4o, gpt-4o-mini, gpt-5, gpt-5-mini | Available |
+| **OpenAI** | gpt-6-luna, gpt-6.1-terra, gpt-4o, gpt-4o-mini | Available |
 | **xAI** | grok-3, grok-3-mini | Available |
 | **Anthropic** | claude-sonnet-4-20250514, claude-haiku | Available |
 | **Google** | gemini-2.0-flash, gemini-pro | Available |
@@ -254,8 +254,8 @@ FILTER_MODEL=xai:grok-3-mini
 # Quality grouping with OpenAI
 GROUP_MODEL=openai:gpt-4o-mini
 
-# High-quality summaries with GPT-5
-SUMMARIZE_MODEL=openai:gpt-5-mini
+# Higher-quality summaries
+SUMMARIZE_MODEL=openai:gpt-6.1-terra
 
 # Cost-effective queries
 QUERY_MODEL=openai:gpt-4o-mini
