@@ -29,6 +29,16 @@ class TestResolutionThatWorks:
     def test_new_family_with_own_row(self):
         assert get_model_pricing("openai", "gpt-6-luna") == OPENAI["gpt-6-luna"]
 
+    def test_point_release_with_own_row(self):
+        # The dot in "6.1" must not stop resolution: before this row existed,
+        # gpt-6.1-terra resolved to None and every call went unpriced.
+        assert get_model_pricing("openai", "gpt-6.1-terra") == {"input": 1.00, "output": 5.00}
+
+    def test_point_release_never_priced_as_sibling(self):
+        # gpt-6.1-terra must not fall back to gpt-6-luna's cheaper row.
+        assert get_model_pricing("openai", "gpt-6.1-terra") != OPENAI["gpt-6-luna"]
+        assert calculate_cost("openai", "gpt-6.1-terra", 1_000_000, 1_000_000) == pytest.approx(6.00)
+
     def test_dated_snapshot_resolves_to_longest_prefix(self):
         assert get_model_pricing("openai", "gpt-5-mini-2025-08-07") == OPENAI["gpt-5-mini"]
 
