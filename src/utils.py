@@ -163,7 +163,7 @@ def call_responses_api(
     It delegates to the OpenAI provider through the new abstraction layer.
 
     Args:
-        model: The OpenAI model name (e.g., 'gpt-4o-mini', 'gpt-5-mini')
+        model: The OpenAI model name (e.g., 'gpt-6-luna', 'gpt-6.1-terra')
         prompt: The input prompt/text
         openai_api_key: OpenAI API key
         instructions: System instructions or context
