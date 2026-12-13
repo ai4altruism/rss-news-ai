@@ -12,7 +12,8 @@ from typing import Optional, Dict, Any
 
 
 # Pricing per 1 million tokens (OpenAI rows checked against
-# developers.openai.com/api/docs/pricing on 2026-10-18; others as of January 2026)
+# developers.openai.com/api/docs/pricing on 2026-10-18, gpt-6.1-terra added
+# 2026-12-13; others as of January 2026)
 # Format: {provider: {model_pattern: {"input": price, "output": price}}}
 PRICING = {
     "openai": {
@@ -21,6 +22,8 @@ PRICING = {
         "gpt-4o-mini": {"input": 0.15, "output": 0.60},
         # GPT-6 models
         "gpt-6-luna": {"input": 0.10, "output": 0.50},
+        # OpenAI's named replacement for gpt-5-mini, shut down 2026-12-11
+        "gpt-6.1-terra": {"input": 1.00, "output": 5.00},
         # GPT-5 models
         "gpt-5.6-luna": {"input": 0.20, "output": 1.20},
         "gpt-5.4-mini": {"input": 0.75, "output": 4.50},
